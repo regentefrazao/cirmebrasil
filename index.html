@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Painel CirmeBrasil-AS</title>
 <meta name="claude:search" content="Painel de entrada do Grupamento Escola EAD: a CirmeBrasil-AS, ferramenta de ação e plataforma de ensino a distância, a ferramenta de estudos e o Setor AS Soluções Digitais. Tem os botões Estudar, Fazer pedido e Suporte, e uma tela de acesso do aluno. Visual escuro em verde e dourado, para celular, iPhone e notebook.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#06120c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CirmeBrasil">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -35,6 +43,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.12}
 .btn-gold:hover{box-shadow:0 14px 34px rgba(226,185,75,.4),inset 0 1px 0 rgba(255,255,255,.6)}
 .btn-line{background:rgba(255,255,255,.04);color:var(--ink);border-color:var(--line)}
 .btn-line:hover{background:rgba(226,185,75,.12);border-color:var(--gold)}
+[hidden]{display:none!important}
 .btn-lg{min-height:60px;padding:16px 34px;font-size:1.15rem;letter-spacing:.14em;font-family:var(--display);font-weight:800}
 </style>
 </head>
@@ -147,6 +156,39 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.12}
 </section>
 
 <style>
+.serv-head{display:flex;align-items:center;justify-content:center;gap:2px}
+.gear{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--gold2);
+  opacity:.14;cursor:default;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.gear:focus-visible{opacity:1}
+.gear svg{width:22px;height:22px}
+.serv li.empty::before{display:none}
+.serv li.empty{justify-content:center;color:var(--muted)}
+.adm{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.76);overflow:auto}
+.adm-box{width:100%;max-width:580px;max-height:100%;overflow:auto;display:grid;gap:14px;padding:24px 20px;border-radius:22px;
+  background:#0d2217;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.adm-box h3{font-size:1.3rem;color:var(--gold2)}
+.adm-box p{color:#cdd7cf;font-size:.95rem}
+.adm-box input,.adm-box select{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(0,0,0,.35);color:var(--ink);font:500 1rem var(--body)}
+.adm-box input:focus,.adm-box select:focus{border-color:var(--gold);outline:2px solid var(--gold2);outline-offset:1px}
+.adm-msg{min-height:1.3em;color:#ff9a9a;font-size:.9rem}
+.adm-msg.ok{color:#9be8c0}
+.adm-act{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.adm-act .btn{min-height:46px;padding:10px 20px}
+#adm-rows{display:grid;gap:10px}
+.rw{display:grid;gap:8px;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.rw .r2{display:flex;gap:8px;align-items:center}
+.rw .r2 select{flex:1;min-width:0;font-size:.92rem;padding-inline:8px}
+.rw .rb{display:flex;gap:6px}
+.rw .rb button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:700 1.05rem var(--body);cursor:pointer}
+.rw .rb button:hover{border-color:var(--gold)}
+.rw .rb button.del{color:#ff9a9a}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;padding:12px 20px;border-radius:999px;
+  background:#14804f;color:#fff;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.foot .links button{font:inherit;font-size:.85rem;color:var(--gold2);background:transparent;padding:8px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.foot .links button:hover{border-color:var(--gold)}
+</style>
+<style>
 .serv{padding-block:40px 8px}
 .serv h2{font-size:clamp(1.5rem,4.4vw,2.2rem);color:var(--gold2);text-align:center}
 .serv .intro{max-width:38rem;margin:12px auto 28px;text-align:center;color:var(--muted)}
@@ -162,9 +204,9 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.12}
 @media (max-width:520px){.serv li{flex-wrap:wrap}.serv li span.n{flex-basis:calc(100% - 50px)}.badge{margin-left:48px}}
 </style>
 <section class="serv wrap" aria-labelledby="t-serv">
-  <h2 id="t-serv">Serviços disponíveis</h2>
+  <div class="serv-head"><h2 id="t-serv">Serviços disponíveis</h2><button type="button" class="gear" id="gear" aria-label="Área restrita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   <p class="intro">Apenas para você conhecer o que existe e o que está a caminho.</p>
-  <ol>
+  <ol id="serv-list">
     <li><span class="n">Simuladão · Brasilconcursos</span><span class="badge on">Ativo</span></li>
     <li><span class="n">Músico Especialista em Corneta Militar (Corneteiro/Clarim)</span><span class="badge on">Ativo</span></li>
     <li><span class="n">CAO · Percepção e Formação de Toques Militares</span><span class="badge wip">Em construção</span></li>
@@ -246,6 +288,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.12}
     <div class="links">
       <a href="https://www.instagram.com/supremo.setor?lqvp=MXcxbngxdGpva2NjMA==" target="_blank" rel="noopener">Instagram</a>
       <a href="https://wa.me/559285966169?text=Ol%C3%A1!%20Preciso%20de%20suporte%20na%20CirmeBrasil-AS." target="_blank" rel="noopener">Suporte</a>
+      <button type="button" id="inst" hidden>Adicionar à tela inicial</button>
     </div>
     <small>Grupamento Escola · CirmeBrasil-AS · Setor AS Soluções Digitais · Manaus, AM. Material didático de uso pessoal e intransferível. Seu nome e contato são usados apenas para liberar o acesso e controlar os aparelhos (LGPD).</small>
   </div>
@@ -278,6 +321,140 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.12}
   });
   window.addEventListener('hashchange',route);
   route();
+})();
+</script>
+<div class="adm" id="adm" hidden role="dialog" aria-modal="true" aria-labelledby="adm-t">
+  <div class="adm-box">
+    <h3 id="adm-t">Área restrita</h3>
+    <div id="adm-login">
+      <p>Digite a senha do painel.</p>
+      <input type="password" id="adm-pw" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Senha do painel">
+      <p class="adm-msg" id="adm-m1" role="alert"></p>
+      <div class="adm-act"><button type="button" class="btn btn-line" id="adm-x1">Cancelar</button><button type="button" class="btn btn-gold" id="adm-ok">Entrar</button></div>
+    </div>
+    <div id="adm-edit" hidden>
+      <p>Edite o nome, escolha a situação e use as setas para mudar a ordem. Toque em Salvar para publicar.</p>
+      <div id="adm-rows"></div>
+      <button type="button" class="btn btn-line" id="adm-add">+ Adicionar linha</button>
+      <p class="adm-msg" id="adm-m2" role="alert"></p>
+      <div class="adm-act"><button type="button" class="btn btn-line" id="adm-x2">Cancelar</button><button type="button" class="btn btn-gold" id="adm-save">Salvar</button></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var CFG={url:"https://czbdwmucxlvfezhwyfio.supabase.co",key:"sb_publishable_x0TPNoB28bj9hSQ7IMT_ag_DtUfHiQl"};
+  var LBL={ativo:"Ativo",construcao:"Em construção",breve:"Em breve"}, CLS={ativo:"on",construcao:"wip",breve:"wip"};
+  var DEF=[{nome:"Simuladão · Brasilconcursos",status:"ativo"},{nome:"Músico Especialista em Corneta Militar (Corneteiro/Clarim)",status:"ativo"},
+           {nome:"CAO · Percepção e Formação de Toques Militares",status:"construcao"},{nome:"CHOA",status:"construcao"}];
+  var lista=DEF.slice(), pass="", lastFocus=null;
+  function $(i){return document.getElementById(i)}
+  function api(fn,body,cb){
+    var x=new XMLHttpRequest();
+    x.open("POST",CFG.url+"/rest/v1/rpc/"+fn,true);
+    x.setRequestHeader("Content-Type","application/json");
+    x.setRequestHeader("apikey",CFG.key);
+    x.timeout=15000;
+    x.onload=function(){var d=null;try{d=x.responseText?JSON.parse(x.responseText):null}catch(e){}
+      if(x.status>=200&&x.status<300)cb(null,d);else cb((d&&d.message)||("Erro "+x.status),null)};
+    x.onerror=function(){cb("Sem conexão com o servidor.",null)};
+    x.ontimeout=function(){cb("O servidor demorou a responder.",null)};
+    x.send(JSON.stringify(body||{}));
+  }
+  function render(arr){
+    lista=arr; var ol=$("serv-list"); ol.innerHTML="";
+    if(!arr.length){var e=document.createElement("li");e.className="empty";e.textContent="Novos serviços em breve.";ol.appendChild(e);return}
+    arr.forEach(function(s){
+      var li=document.createElement("li"),n=document.createElement("span"),b=document.createElement("span");
+      n.className="n";n.textContent=s.nome;
+      b.className="badge "+(CLS[s.status]||"wip");b.textContent=LBL[s.status]||"Em breve";
+      li.appendChild(n);li.appendChild(b);ol.appendChild(li);
+    });
+  }
+  function valida(a){return Array.isArray(a)&&a.every(function(s){return s&&typeof s.nome==="string"&&LBL[s.status]})}
+  api("bc_painel_servicos",{},function(err,d){if(!err&&valida(d))render(d)});
+
+  /* ---------- engrenagem: 3 toques ---------- */
+  var taps=[];
+  $("gear").addEventListener("click",function(){
+    var n=Date.now(); taps=taps.filter(function(t){return n-t<900}); taps.push(n);
+    if(taps.length>=3){taps=[];abrir()}
+  });
+  function abrir(){
+    lastFocus=document.activeElement;
+    $("adm-login").hidden=false;$("adm-edit").hidden=true;$("adm-pw").value="";$("adm-m1").textContent="";
+    $("adm").hidden=false;document.body.style.overflow="hidden";$("adm-pw").focus();
+  }
+  function fechar(){
+    $("adm").hidden=true;document.body.style.overflow="";pass="";$("adm-pw").value="";
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  $("adm-x1").addEventListener("click",fechar);$("adm-x2").addEventListener("click",fechar);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("adm").hidden)fechar()});
+  $("adm-pw").addEventListener("keydown",function(e){if(e.key==="Enter")entrar()});
+  $("adm-ok").addEventListener("click",entrar);
+  function entrar(){
+    var s=$("adm-pw").value; if(!s){$("adm-m1").textContent="Digite a senha.";return}
+    $("adm-ok").disabled=true;$("adm-m1").textContent="Conferindo…";
+    api("bc_painel_verificar",{p_senha:s},function(err,d){
+      $("adm-ok").disabled=false;
+      if(err){$("adm-m1").textContent=err;return}
+      if(!d||!d.ok){$("adm-m1").textContent=(d&&d.msg)||"Não foi possível entrar.";return}
+      pass=s;$("adm-pw").value="";$("adm-m1").textContent="";
+      montaEditor();
+    });
+  }
+
+  /* ---------- editor ---------- */
+  function linha(s){
+    var r=document.createElement("div");r.className="rw";
+    var i=document.createElement("input");i.type="text";i.maxLength=120;i.value=s.nome||"";i.setAttribute("aria-label","Nome do serviço");i.placeholder="Nome do serviço";
+    var r2=document.createElement("div");r2.className="r2";
+    var sel=document.createElement("select");sel.setAttribute("aria-label","Situação");
+    Object.keys(LBL).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=LBL[k];if(k===s.status)o.selected=true;sel.appendChild(o)});
+    var rb=document.createElement("div");rb.className="rb";
+    [["↑","Subir"],["↓","Descer"],["✕","Excluir"]].forEach(function(p,k){
+      var b=document.createElement("button");b.type="button";b.textContent=p[0];b.setAttribute("aria-label",p[1]);if(k===2)b.className="del";
+      b.addEventListener("click",function(){
+        var w=$("adm-rows");
+        if(k===0&&r.previousElementSibling)w.insertBefore(r,r.previousElementSibling);
+        if(k===1&&r.nextElementSibling)w.insertBefore(r.nextElementSibling,r);
+        if(k===2)w.removeChild(r);
+      });
+      rb.appendChild(b);
+    });
+    r2.appendChild(sel);r2.appendChild(rb);r.appendChild(i);r.appendChild(r2);return r;
+  }
+  function montaEditor(){
+    var w=$("adm-rows");w.innerHTML="";lista.forEach(function(s){w.appendChild(linha(s))});
+    $("adm-m2").textContent="";$("adm-login").hidden=true;$("adm-edit").hidden=false;
+  }
+  $("adm-add").addEventListener("click",function(){
+    var r=linha({nome:"",status:"construcao"});$("adm-rows").appendChild(r);
+    var i=r.querySelector("input");i.focus();r.scrollIntoView({block:"center"});
+  });
+  $("adm-save").addEventListener("click",function(){
+    var out=[],rows=$("adm-rows").children,k;
+    for(k=0;k<rows.length;k++){
+      var nome=rows[k].querySelector("input").value.replace(/\s+/g," ").trim();
+      if(nome)out.push({nome:nome,status:rows[k].querySelector("select").value});
+    }
+    $("adm-save").disabled=true;$("adm-m2").className="adm-msg";$("adm-m2").textContent="Salvando…";
+    api("bc_painel_salvar",{p_senha:pass,p_lista:out},function(err,d){
+      $("adm-save").disabled=false;
+      if(err){$("adm-m2").textContent=err;return}
+      if(!d||!d.ok){$("adm-m2").textContent=(d&&d.msg)||"Não foi possível salvar.";return}
+      render(d.lista||out);fechar();aviso("Lista salva");
+    });
+  });
+  function aviso(m){var t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
+
+  /* ---------- instalar na tela inicial ---------- */
+  var ev=null;
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;$("inst").hidden=false});
+  $("inst").addEventListener("click",function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;$("inst").hidden=true})});
+  window.addEventListener("appinstalled",function(){$("inst").hidden=true});
+  if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 })();
 </script>
 </body>
